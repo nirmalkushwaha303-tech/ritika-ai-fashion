@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RITIKA AI FASHION</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#10091d;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:20px;
+}
+header{text-align:center;padding:25px 0}
+h1{color:#c084fc;font-size:30px}
+.card{
+ background:#211533;
+ padding:22px;
+ border-radius:18px;
+ max-width:500px;
+ margin:auto;
+}
+input,select,button{
+ width:100%;
+ padding:14px;
+ margin:12px 0;
+ border-radius:10px;
+ border:0;
+ font-size:16px;
+}
+button{
+ background:linear-gradient(90deg,#9333ea,#c026d3);
+ color:white;
+ font-weight:bold;
+}
+#preview{
+ width:100%;
+ border-radius:12px;
+ display:none;
+ margin-top:15px;
+}
+footer{text-align:center;color:#aaa;margin-top:30px}
+</style>
+</head>
+<body>
+<header>
+<h1>RITIKA AI FASHION</h1>
+<p>✨ Your AI Virtual Try-On Studio</p>
+</header>
+
+<div class="card">
+<h2>अपनी फोटो अपलोड करें</h2>
+<input type="file" id="photo" accept="image/*">
+<img id="preview">
+
+<h3>अपना आउटफिट चुनें</h3>
+<select id="outfit">
+<option>साड़ी</option>
+<option>लहंगा</option>
+<option>सलवार सूट</option>
+<option>शर्ट और जींस</option>
+<option>कुर्ता</option>
+<option>टी-शर्ट</option>
+</select>
+
+<button onclick="startTryOn()">✨ AI से कपड़े बदलें</button>
+<p id="status"></p>
+</div>
+
+<footer>© 2026 RITIKA AI FASHION</footer>
+
+<script>
+const photo=document.getElementById("photo");
+photo.onchange=()=>{
+ const file=photo.files[0];
+ if(file){
+  const img=document.getElementById("preview");
+  img.src=URL.createObjectURL(file);
+  img.style.display="block";
+ }
+};
+
+function startTryOn(){
+ if(!photo.files.length){
+  alert("पहले फोटो अपलोड करें");
+  return;
+ }
+ document.getElementById("status").innerText=
+ "AI इंजन कनेक्ट होने के बाद कपड़े बदले जाएँगे।";
+}
+</script>
+</body>
+</html>
